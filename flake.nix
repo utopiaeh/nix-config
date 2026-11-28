@@ -239,6 +239,10 @@
           path = ./templates/api-rust;
           description = "Rust API project with Diesel CLI (PostgreSQL)";
         };
+        react-native = {
+          path = ./templates/react-native;
+          description = "React Native project (node 22, yarn, watchman, cocoapods, JDK 17, Android SDK)";
+        };
         default = self.templates.node;
       };
 

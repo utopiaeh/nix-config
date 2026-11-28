@@ -400,6 +400,7 @@ Project commands in `.claude/commands/`, available when Claude Code runs inside 
 | `tpl-node` | Initializes a Node.js project from template |
 | `tpl-esp32` | Initializes an ESP32-S3 Rust project from template |
 | `tpl-api-rust` | Initializes a Rust API project (Diesel, PostgreSQL) from template |
+| `tpl-rn` | Initializes a React Native project (iOS + Android) from template |
 
 The `,` command is especially useful — e.g. `, ffmpeg -i video.mp4 output.gif`. Downloaded on first use, cached for reuse, nothing stays on your PATH permanently.
 
@@ -442,6 +443,7 @@ mkdir -p ~/Developer/my-app && cd ~/Developer/my-app
 tpl-node        # Node.js (pnpm, typescript)
 tpl-esp32       # ESP32-S3 Rust project
 tpl-api-rust    # Rust API (Diesel, PostgreSQL)
+tpl-rn          # React Native (iOS + Android)
 direnv allow    # load dev environment
 ```
 
