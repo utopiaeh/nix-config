@@ -45,7 +45,6 @@ in
     NPM_CONFIG_PREFIX = "$HOME/.npm-global";
     # /etc/ssl/cert.pem (Apple) still has roots Mozilla distrusts for TLS; nixpkgs cacert drops them
     SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
-    ANDROID_HOME = "$HOME/Library/Android/sdk";
   };
 
   home.sessionPath = [
@@ -145,6 +144,7 @@ in
         tpl-node = "nix flake init -t 'github:utopiaeh/nix-config#node'";
         tpl-esp32 = "nix flake init -t 'github:utopiaeh/nix-config#esp32-rust'";
         tpl-api-rust = "nix flake init -t 'github:utopiaeh/nix-config#api-rust'";
+        tpl-rn = "nix flake init -t 'github:utopiaeh/nix-config#react-native'";
       };
 
       initContent = ''
