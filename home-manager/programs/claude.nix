@@ -170,6 +170,8 @@ in
       lib.mapAttrs (_: path: "${inputs.mattpocock-skills}/skills/${path}") {
         ask-matt = "engineering/ask-matt";
         code-review = "engineering/code-review";
+        grill-me = "productivity/grill-me";
+        grilling = "productivity/grilling";
       }
       // {
         java-coach = ./claude/skills/java-coach;
