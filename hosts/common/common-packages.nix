@@ -30,6 +30,9 @@
     minikube
     kubectl
 
+    # Public https tunnel to a local port (cloudflared tunnel --url http://localhost:8080)
+    cloudflared
+
     # Task runner
     just
     just-lsp
