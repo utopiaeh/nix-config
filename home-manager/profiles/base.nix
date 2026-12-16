@@ -14,7 +14,7 @@ in
   home.stateVersion = "25.05";
 
   imports = [
-    ../programs/ghostty.nix
+    ../programs/rex.nix
     ../programs/git.nix
     ../programs/flashspace
     ../programs/macshot.nix
