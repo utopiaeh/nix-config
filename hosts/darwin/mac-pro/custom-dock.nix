@@ -7,7 +7,7 @@
 
       "/Applications/Zed.app"
       "/Applications/IntelliJ IDEA.app"
-      "/Users/${username}/Applications/Home Manager Apps/Ghostty.app"
+      "/Users/${username}/Applications/Home Manager Apps/Rex.app"
 
       "/Applications/Telegram.app"
 
