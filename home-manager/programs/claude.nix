@@ -44,7 +44,13 @@ in
     }
   );
 
-  home.packages = [ graphify ];
+  home.packages = [
+    graphify
+    (pkgs.writeShellScriptBin "claude-personal-bin" ''
+      export CLAUDE_CONFIG_DIR=${personalDir}
+      exec ${lib.getExe cc.finalPackage} "$@"
+    '')
+  ];
 
   programs.claude-code = {
     enable = true; # package = pkgs.claude-code (claude-code overlay)

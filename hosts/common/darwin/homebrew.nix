@@ -58,7 +58,7 @@ in
       "macshot"
 
       "sanyam-g/switch/switch"
-      "abue-ammar/homebrew-tinycast/tinycast@beta"
+      "tinycast@beta"
 
       "hiddenbar"
 

@@ -38,11 +38,6 @@
     #   flake = false;
     # };
 
-    homebrew-tinycast = {
-      url = "github:abue-ammar/homebrew-tinycast";
-      flake = false;
-    };
-
     homebrew-artginzburg-tap = {
       url = "github:artginzburg/homebrew-tap";
       flake = false;
