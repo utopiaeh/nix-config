@@ -10,6 +10,28 @@ let
   # One config dir per account; the module exports CLAUDE_CONFIG_DIR=workDir, so plain `claude` is work
   workDir = "${config.home.homeDirectory}/.claude-work";
   personalDir = "${config.home.homeDirectory}/.claude-personal";
+  personalSettings = lib.recursiveUpdate cc.settings {
+    attribution = {
+      commit = "";
+      pr = "";
+    };
+    includeCoAuthoredBy = false;
+    permissions = {
+      deny = lib.filter (r: !lib.hasInfix "commit" r) cc.settings.permissions.deny ++ [
+        "Bash(git push --force:*)"
+        "Bash(git push -f:*)"
+        "Bash(git push --delete:*)"
+        "Bash(git push -d:*)"
+        "Bash(git branch -r -d:*)"
+        "Bash(git branch -r -D:*)"
+      ];
+      allow = cc.settings.permissions.allow ++ [
+        "Bash(git add:*)"
+        "Bash(git commit:*)"
+        "Bash(git stash:*)"
+      ];
+    };
+  };
   graphifySrc = "${pkgs.graphify}/${pkgs.python3.sitePackages}/graphify";
   graphify = pkgs.symlinkJoin {
     name = "graphify-wrapped";
@@ -28,7 +50,15 @@ in
 
   # The claude-code module only manages one config dir (work), so mirror its CLAUDE.md, skills and
   # settings into the personal one
-  home.file.".claude-personal/CLAUDE.md".source = cc.context;
+  home.file.".claude-personal/CLAUDE.md".text = builtins.readFile cc.context + ''
+
+    ## Personal account git overrides
+
+    - These override the "Git and safety" rules above for this account.
+    - `git add`, `git commit` and `git stash` are allowed when the task calls for it.
+    - Never `git push` (including `--force`), never delete remote branches, never merge or open/merge PRs.
+    - Commit messages must not contain `Co-Authored-By` trailers or any mention of Claude, Anthropic or AI.
+  '';
   home.file.".claude-personal/skills".source =
     config.lib.file.mkOutOfStoreSymlink "${workDir}/skills";
 
@@ -36,7 +66,7 @@ in
     lib.hm.generators.mkImpureConfigMerger {
       inherit pkgs;
       path = "${personalDir}/settings.json";
-      staticSettings = (pkgs.formats.json { }).generate "claude-personal-settings.json" cc.settings;
+      staticSettings = (pkgs.formats.json { }).generate "claude-personal-settings.json" personalSettings;
       jqOperation = "$dynamic * $static";
       format = "json";
       empty = "{}";
