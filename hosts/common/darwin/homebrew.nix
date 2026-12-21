@@ -60,8 +60,6 @@ in
       "sanyam-g/switch/switch"
       "tinycast@beta"
 
-      "dimble"
-
       # "athevon/tokeneater/tokeneater"
     ];
 
