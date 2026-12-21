@@ -60,10 +60,9 @@ in
       "sanyam-g/switch/switch"
       "tinycast@beta"
 
-      "hiddenbar"
+      "dimble"
 
       # "athevon/tokeneater/tokeneater"
-      # "fif7y/tap/dimble"
     ];
 
     masApps = {
