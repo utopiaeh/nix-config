@@ -58,12 +58,9 @@ in
       "macshot"
 
       "sanyam-g/switch/switch"
-      "abue-ammar/homebrew-tinycast/tinycast@beta"
-
-      "hiddenbar"
+      "tinycast@beta"
 
       # "athevon/tokeneater/tokeneater"
-      # "fif7y/tap/dimble"
     ];
 
     masApps = {
